@@ -9,13 +9,11 @@ class Projects(models.Model):
         ('mobile app', 'Mobile App'),
         ('other', 'Other'),
     ]
-
     PROJECTS_STATUS = [
         ('ongoing', 'Ongoing'),
         ('completed', 'Completed'),
         ('abandoned', 'Abandoned'),
     ]
-
     starred_by = models.ManyToManyField(
         User, related_name="starred_projects", blank=True
     )
@@ -26,13 +24,10 @@ class Projects(models.Model):
     category = models.CharField(max_length=20, choices=PROJECTS_CHOICES, default='other')
     status = models.CharField(max_length=20, choices=PROJECTS_STATUS, default='ongoing')
 
+
     def __str__(self):
         return self.title
     
-    @property
-    def is_ongoing(self):
-        return self.status == 'ongoing'
-
 class Academic(models.Model):
     starred_by = models.ManyToManyField(
         User, related_name="starred_academics", blank=True

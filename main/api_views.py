@@ -79,7 +79,6 @@ def api_logout(request):
 
 # ACADEMIC
 @api_view(["GET", "HEAD", "POST"])
-@authentication_classes([SessionAuthentication])
 @permission_classes([IsPortfolioOwnerOrEditorOrReadOnly])
 def academic_list(request):
     if request.method in ("GET", "HEAD"):
@@ -99,7 +98,6 @@ def academic_list(request):
 
 
 @api_view(["GET", "HEAD", "PUT", "PATCH", "DELETE"])
-@authentication_classes([SessionAuthentication])
 @permission_classes([IsPortfolioOwnerOrEditorOrReadOnly])
 def academic_detail(request, academic_id):
     academic = get_object_or_404(
@@ -124,7 +122,6 @@ def academic_detail(request, academic_id):
 
 
 @api_view(["POST"])
-@authentication_classes([SessionAuthentication])
 @permission_classes([IsAuthenticated])
 def academic_star(request, academic_id):
     academic = get_object_or_404(Academic, pk=academic_id)
